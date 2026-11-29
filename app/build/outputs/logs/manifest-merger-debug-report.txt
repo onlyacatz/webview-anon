@@ -1,9 +1,9 @@
 -- Merging decision tree log ---
 manifest
-ADDED from /home/runner/work/webview-anon/webview-anon/app/src/main/AndroidManifest.xml:2:1-25:12
-INJECTED from /home/runner/work/webview-anon/webview-anon/app/src/main/AndroidManifest.xml:2:1-25:12
-INJECTED from /home/runner/work/webview-anon/webview-anon/app/src/main/AndroidManifest.xml:2:1-25:12
-INJECTED from /home/runner/work/webview-anon/webview-anon/app/src/main/AndroidManifest.xml:2:1-25:12
+ADDED from /home/runner/work/webview-anon/webview-anon/app/src/main/AndroidManifest.xml:2:1-44:12
+INJECTED from /home/runner/work/webview-anon/webview-anon/app/src/main/AndroidManifest.xml:2:1-44:12
+INJECTED from /home/runner/work/webview-anon/webview-anon/app/src/main/AndroidManifest.xml:2:1-44:12
+INJECTED from /home/runner/work/webview-anon/webview-anon/app/src/main/AndroidManifest.xml:2:1-44:12
 MERGED from [com.google.android.material:material:1.11.0] /home/runner/.gradle/caches/transforms-3/84114cdc67145947aeae5617e585aba8/transformed/material-1.11.0/AndroidManifest.xml:17:1-24:12
 MERGED from [androidx.appcompat:appcompat-resources:1.6.1] /home/runner/.gradle/caches/transforms-3/82b31cb9f6aab621092c2b9d69fc8c15/transformed/appcompat-resources-1.6.1/AndroidManifest.xml:17:1-22:12
 MERGED from [androidx.constraintlayout:constraintlayout:2.0.1] /home/runner/.gradle/caches/transforms-3/616b5c1498ee4e9e3233a37f549ea7f5/transformed/constraintlayout-2.0.1/AndroidManifest.xml:2:1-11:12
@@ -59,8 +59,8 @@ ADDED from /home/runner/work/webview-anon/webview-anon/app/src/main/AndroidManif
 	android:name
 		ADDED from /home/runner/work/webview-anon/webview-anon/app/src/main/AndroidManifest.xml:4:22-64
 application
-ADDED from /home/runner/work/webview-anon/webview-anon/app/src/main/AndroidManifest.xml:6:5-24:19
-INJECTED from /home/runner/work/webview-anon/webview-anon/app/src/main/AndroidManifest.xml:6:5-24:19
+ADDED from /home/runner/work/webview-anon/webview-anon/app/src/main/AndroidManifest.xml:6:5-43:19
+INJECTED from /home/runner/work/webview-anon/webview-anon/app/src/main/AndroidManifest.xml:6:5-43:19
 MERGED from [com.google.android.material:material:1.11.0] /home/runner/.gradle/caches/transforms-3/84114cdc67145947aeae5617e585aba8/transformed/material-1.11.0/AndroidManifest.xml:22:5-20
 MERGED from [com.google.android.material:material:1.11.0] /home/runner/.gradle/caches/transforms-3/84114cdc67145947aeae5617e585aba8/transformed/material-1.11.0/AndroidManifest.xml:22:5-20
 MERGED from [androidx.constraintlayout:constraintlayout:2.0.1] /home/runner/.gradle/caches/transforms-3/616b5c1498ee4e9e3233a37f549ea7f5/transformed/constraintlayout-2.0.1/AndroidManifest.xml:9:5-20
@@ -84,7 +84,7 @@ MERGED from [androidx.startup:startup-runtime:1.1.1] /home/runner/.gradle/caches
 	android:supportsRtl
 		ADDED from /home/runner/work/webview-anon/webview-anon/app/src/main/AndroidManifest.xml:11:9-35
 	android:label
-		ADDED from /home/runner/work/webview-anon/webview-anon/app/src/main/AndroidManifest.xml:10:9-36
+		ADDED from /home/runner/work/webview-anon/webview-anon/app/src/main/AndroidManifest.xml:10:9-29
 	android:fullBackupContent
 		ADDED from /home/runner/work/webview-anon/webview-anon/app/src/main/AndroidManifest.xml:8:9-42
 	android:allowBackup
@@ -96,23 +96,49 @@ MERGED from [androidx.startup:startup-runtime:1.1.1] /home/runner/.gradle/caches
 	android:usesCleartextTraffic
 		ADDED from /home/runner/work/webview-anon/webview-anon/app/src/main/AndroidManifest.xml:13:9-45
 activity#com.anon.browser.MainActivity
-ADDED from /home/runner/work/webview-anon/webview-anon/app/src/main/AndroidManifest.xml:15:9-23:20
+ADDED from /home/runner/work/webview-anon/webview-anon/app/src/main/AndroidManifest.xml:15:9-42:20
+	android:launchMode
+		ADDED from /home/runner/work/webview-anon/webview-anon/app/src/main/AndroidManifest.xml:18:13-44
 	android:windowSoftInputMode
-		ADDED from /home/runner/work/webview-anon/webview-anon/app/src/main/AndroidManifest.xml:18:13-55
+		ADDED from /home/runner/work/webview-anon/webview-anon/app/src/main/AndroidManifest.xml:19:13-55
 	android:exported
 		ADDED from /home/runner/work/webview-anon/webview-anon/app/src/main/AndroidManifest.xml:17:13-36
 	android:name
 		ADDED from /home/runner/work/webview-anon/webview-anon/app/src/main/AndroidManifest.xml:16:13-41
 intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
-ADDED from /home/runner/work/webview-anon/webview-anon/app/src/main/AndroidManifest.xml:19:13-22:29
+ADDED from /home/runner/work/webview-anon/webview-anon/app/src/main/AndroidManifest.xml:22:13-25:29
 action#android.intent.action.MAIN
-ADDED from /home/runner/work/webview-anon/webview-anon/app/src/main/AndroidManifest.xml:20:17-69
+ADDED from /home/runner/work/webview-anon/webview-anon/app/src/main/AndroidManifest.xml:23:17-69
 	android:name
-		ADDED from /home/runner/work/webview-anon/webview-anon/app/src/main/AndroidManifest.xml:20:25-66
+		ADDED from /home/runner/work/webview-anon/webview-anon/app/src/main/AndroidManifest.xml:23:25-66
 category#android.intent.category.LAUNCHER
-ADDED from /home/runner/work/webview-anon/webview-anon/app/src/main/AndroidManifest.xml:21:17-77
+ADDED from /home/runner/work/webview-anon/webview-anon/app/src/main/AndroidManifest.xml:24:17-77
 	android:name
-		ADDED from /home/runner/work/webview-anon/webview-anon/app/src/main/AndroidManifest.xml:21:27-74
+		ADDED from /home/runner/work/webview-anon/webview-anon/app/src/main/AndroidManifest.xml:24:27-74
+intent-filter#action:name:android.intent.action.VIEW+category:name:android.intent.category.BROWSABLE+category:name:android.intent.category.DEFAULT+data:scheme:http+data:scheme:https
+ADDED from /home/runner/work/webview-anon/webview-anon/app/src/main/AndroidManifest.xml:28:13-34:29
+action#android.intent.action.VIEW
+ADDED from /home/runner/work/webview-anon/webview-anon/app/src/main/AndroidManifest.xml:29:17-69
+	android:name
+		ADDED from /home/runner/work/webview-anon/webview-anon/app/src/main/AndroidManifest.xml:29:25-66
+category#android.intent.category.DEFAULT
+ADDED from /home/runner/work/webview-anon/webview-anon/app/src/main/AndroidManifest.xml:30:17-76
+	android:name
+		ADDED from /home/runner/work/webview-anon/webview-anon/app/src/main/AndroidManifest.xml:30:27-73
+category#android.intent.category.BROWSABLE
+ADDED from /home/runner/work/webview-anon/webview-anon/app/src/main/AndroidManifest.xml:31:17-78
+	android:name
+		ADDED from /home/runner/work/webview-anon/webview-anon/app/src/main/AndroidManifest.xml:31:27-75
+data
+ADDED from /home/runner/work/webview-anon/webview-anon/app/src/main/AndroidManifest.xml:32:17-47
+	android:scheme
+		ADDED from /home/runner/work/webview-anon/webview-anon/app/src/main/AndroidManifest.xml:32:23-44
+intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.APP_BROWSER+category:name:android.intent.category.DEFAULT
+ADDED from /home/runner/work/webview-anon/webview-anon/app/src/main/AndroidManifest.xml:37:13-41:29
+category#android.intent.category.APP_BROWSER
+ADDED from /home/runner/work/webview-anon/webview-anon/app/src/main/AndroidManifest.xml:40:17-80
+	android:name
+		ADDED from /home/runner/work/webview-anon/webview-anon/app/src/main/AndroidManifest.xml:40:27-77
 uses-sdk
 INJECTED from /home/runner/work/webview-anon/webview-anon/app/src/main/AndroidManifest.xml reason: use-sdk injection requested
 INJECTED from /home/runner/work/webview-anon/webview-anon/app/src/main/AndroidManifest.xml

@@ -5,24 +5,56 @@
     android:orientation="vertical"
     android:background="#121212">
 
+    <!-- Barra de Creditos do Desenvolvedor acima da pesquisa -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="56dp"
+        android:layout_height="24dp"
+        android:background="#181818"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="12dp">
+
+        <TextView
+            android:id="@+id/devCredits"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Anon Browser • Dev: SeuNome (@seuuser)"
+            android:textColor="#9E9E9E"
+            android:textSize="11sp"
+            android:singleLine="true"
+            android:ellipsize="end" />
+    </LinearLayout>
+
+    <!-- Barra de Navegacao estilo Chrome -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="54dp"
         android:orientation="horizontal"
-        android:padding="6dp"
+        android:paddingHorizontal="8dp"
+        android:paddingVertical="6dp"
         android:gravity="center_vertical"
         android:background="#1E1E1E">
+
+        <ImageButton
+            android:id="@+id/btnHome"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@android:drawable/ic_menu_compass"
+            android:tint="#E0E0E0"
+            android:contentDescription="Home" />
 
         <EditText
             android:id="@+id/urlInput"
             android:layout_width="0dp"
-            android:layout_height="42dp"
+            android:layout_height="40dp"
             android:layout_weight="1"
+            android:layout_marginHorizontal="6dp"
             android:background="#2C2C2C"
-            android:hint="Search DuckDuckGo or enter URL..."
+            android:hint="Pesquisar ou digitar URL..."
             android:textColorHint="#888888"
             android:textColor="#FFFFFF"
-            android:paddingHorizontal="12dp"
+            android:textSize="14sp"
+            android:paddingHorizontal="14dp"
             android:singleLine="true"
             android:imeOptions="actionGo"
             android:inputType="textUri"
@@ -30,22 +62,28 @@
             android:privateImeOptions="nm" />
 
         <Button
-            android:id="@+id/btnDownload"
+            android:id="@+id/btnWipe"
             android:layout_width="wrap_content"
-            android:layout_height="42dp"
-            android:layout_marginStart="6dp"
-            android:text="DL"
-            android:textColor="#FFFFFF"
-            android:backgroundTint="#1565C0" />
-
-        <Button
-            android:id="@+id/btnNuke"
-            android:layout_width="wrap_content"
-            android:layout_height="42dp"
-            android:layout_marginStart="6dp"
-            android:text="WIPE"
+            android:layout_height="38dp"
+            android:minWidth="58dp"
+            android:paddingHorizontal="8dp"
+            android:text="LIMPAR"
+            android:textSize="11sp"
             android:textColor="#FFFFFF"
             android:backgroundTint="#B00020" />
+
+        <!-- Botao Menu 3 Pontos estilo Chrome -->
+        <Button
+            android:id="@+id/btnMenu"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:minWidth="40dp"
+            android:padding="0dp"
+            android:text="⋮"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:background="?attr/selectableItemBackgroundBorderless" />
     </LinearLayout>
 
     <ProgressBar
