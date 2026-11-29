@@ -1,4 +1,4 @@
-name: Generate and Build AnonBrowser
+name: Generate and Build Anon Browser
 
 on:
   workflow_dispatch:
@@ -25,7 +25,7 @@ jobs:
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses > /dev/null 2>&1 || true
           $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
 
-      - name: Generate Complete Android Project
+      - name: Generate Complete Anon Android Project
         run: |
           mkdir -p app/src/main/java/com/anon/browser
           mkdir -p app/src/main/res/layout
@@ -48,7 +48,7 @@ jobs:
                   mavenCentral()
               }
           }
-          rootProject.name = "AnonBrowser"
+          rootProject.name = "Anon"
           include ':app'
           EOF
 
@@ -82,8 +82,8 @@ jobs:
                   applicationId "com.anon.browser"
                   minSdk 26
                   targetSdk 34
-                  versionCode 1
-                  versionName "1.0.0"
+                  versionCode 2
+                  versionName "2.0.0"
               }
 
               buildTypes {
@@ -110,7 +110,7 @@ jobs:
           }
           EOF
 
-          # 5. AndroidManifest.xml
+          # 5. AndroidManifest.xml (Registrado como Navegador Padrao do Sistema)
           cat << 'EOF' > app/src/main/AndroidManifest.xml
           <?xml version="1.0" encoding="utf-8"?>
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
@@ -121,7 +121,7 @@ jobs:
                   android:allowBackup="false"
                   android:fullBackupContent="false"
                   android:dataExtractionRules="@xml/data_extraction_rules"
-                  android:label="AnonBrowser"
+                  android:label="Anon"
                   android:supportsRtl="true"
                   android:theme="@style/Theme.Material3.Dark.NoActionBar"
                   android:usesCleartextTraffic="false">
@@ -129,10 +129,29 @@ jobs:
                   <activity
                       android:name=".MainActivity"
                       android:exported="true"
+                      android:launchMode="singleTask"
                       android:windowSoftInputMode="adjustResize">
+
+                      <!-- Launcher principal -->
                       <intent-filter>
                           <action android:name="android.intent.action.MAIN" />
                           <category android:name="android.intent.category.LAUNCHER" />
+                      </intent-filter>
+
+                      <!-- Permite definir como Navegador Padrao nas configuracoes do Android -->
+                      <intent-filter>
+                          <action android:name="android.intent.action.VIEW" />
+                          <category android:name="android.intent.category.DEFAULT" />
+                          <category android:name="android.intent.category.BROWSABLE" />
+                          <data android:scheme="http" />
+                          <data android:scheme="https" />
+                      </intent-filter>
+
+                      <!-- Intent explicita de categoria APP_BROWSER -->
+                      <intent-filter>
+                          <action android:name="android.intent.action.MAIN" />
+                          <category android:name="android.intent.category.DEFAULT" />
+                          <category android:name="android.intent.category.APP_BROWSER" />
                       </intent-filter>
                   </activity>
               </application>
@@ -155,7 +174,7 @@ jobs:
           </data-extraction-rules>
           EOF
 
-          # 7. Main Layout (activity_main.xml)
+          # 7. Layout Principal com Creditos no Topo + Barra estilo Chrome + Menu 3 Pontos
           cat << 'EOF' > app/src/main/res/layout/activity_main.xml
           <?xml version="1.0" encoding="utf-8"?>
           <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -164,24 +183,56 @@ jobs:
               android:orientation="vertical"
               android:background="#121212">
 
+              <!-- Barra de Creditos do Desenvolvedor acima da pesquisa -->
               <LinearLayout
                   android:layout_width="match_parent"
-                  android:layout_height="56dp"
+                  android:layout_height="24dp"
+                  android:background="#181818"
+                  android:gravity="center_vertical"
+                  android:paddingHorizontal="12dp">
+
+                  <TextView
+                      android:id="@+id/devCredits"
+                      android:layout_width="match_parent"
+                      android:layout_height="wrap_content"
+                      android:text="Anon Browser • Dev: SeuNome (@seuuser)"
+                      android:textColor="#9E9E9E"
+                      android:textSize="11sp"
+                      android:singleLine="true"
+                      android:ellipsize="end" />
+              </LinearLayout>
+
+              <!-- Barra de Navegacao estilo Chrome -->
+              <LinearLayout
+                  android:layout_width="match_parent"
+                  android:layout_height="54dp"
                   android:orientation="horizontal"
-                  android:padding="6dp"
+                  android:paddingHorizontal="8dp"
+                  android:paddingVertical="6dp"
                   android:gravity="center_vertical"
                   android:background="#1E1E1E">
+
+                  <ImageButton
+                      android:id="@+id/btnHome"
+                      android:layout_width="36dp"
+                      android:layout_height="36dp"
+                      android:background="?attr/selectableItemBackgroundBorderless"
+                      android:src="@android:drawable/ic_menu_compass"
+                      android:tint="#E0E0E0"
+                      android:contentDescription="Home" />
 
                   <EditText
                       android:id="@+id/urlInput"
                       android:layout_width="0dp"
-                      android:layout_height="42dp"
+                      android:layout_height="40dp"
                       android:layout_weight="1"
+                      android:layout_marginHorizontal="6dp"
                       android:background="#2C2C2C"
-                      android:hint="Search DuckDuckGo or enter URL..."
+                      android:hint="Pesquisar ou digitar URL..."
                       android:textColorHint="#888888"
                       android:textColor="#FFFFFF"
-                      android:paddingHorizontal="12dp"
+                      android:textSize="14sp"
+                      android:paddingHorizontal="14dp"
                       android:singleLine="true"
                       android:imeOptions="actionGo"
                       android:inputType="textUri"
@@ -189,22 +240,28 @@ jobs:
                       android:privateImeOptions="nm" />
 
                   <Button
-                      android:id="@+id/btnDownload"
+                      android:id="@+id/btnWipe"
                       android:layout_width="wrap_content"
-                      android:layout_height="42dp"
-                      android:layout_marginStart="6dp"
-                      android:text="DL"
-                      android:textColor="#FFFFFF"
-                      android:backgroundTint="#1565C0" />
-
-                  <Button
-                      android:id="@+id/btnNuke"
-                      android:layout_width="wrap_content"
-                      android:layout_height="42dp"
-                      android:layout_marginStart="6dp"
-                      android:text="WIPE"
+                      android:layout_height="38dp"
+                      android:minWidth="58dp"
+                      android:paddingHorizontal="8dp"
+                      android:text="LIMPAR"
+                      android:textSize="11sp"
                       android:textColor="#FFFFFF"
                       android:backgroundTint="#B00020" />
+
+                  <!-- Botao Menu 3 Pontos estilo Chrome -->
+                  <Button
+                      android:id="@+id/btnMenu"
+                      android:layout_width="40dp"
+                      android:layout_height="40dp"
+                      android:minWidth="40dp"
+                      android:padding="0dp"
+                      android:text="⋮"
+                      android:textSize="20sp"
+                      android:textStyle="bold"
+                      android:textColor="#FFFFFF"
+                      android:background="?attr/selectableItemBackgroundBorderless" />
               </LinearLayout>
 
               <ProgressBar
@@ -223,13 +280,17 @@ jobs:
           </LinearLayout>
           EOF
 
-          # 8. Hardened Kotlin Browser Activity (MainActivity.kt)
+          # 8. MainActivity.kt completa com Menu 3 Pontos, Historico Volatil, Modo Desktop e Intent VIEW
           cat << 'EOF' > app/src/main/java/com/anon/browser/MainActivity.kt
           package com.anon.browser
 
           import android.annotation.SuppressLint
+          import android.app.AlertDialog
           import android.app.DownloadManager
+          import android.content.ClipData
+          import android.content.ClipboardManager
           import android.content.Context
+          import android.content.Intent
           import android.graphics.Bitmap
           import android.net.Uri
           import android.os.Bundle
@@ -238,13 +299,12 @@ jobs:
           import android.view.WindowManager
           import android.view.inputmethod.EditorInfo
           import android.webkit.*
-          import android.widget.Button
-          import android.widget.EditText
-          import android.widget.ProgressBar
-          import android.widget.Toast
+          import android.widget.*
           import androidx.activity.OnBackPressedCallback
           import androidx.appcompat.app.AppCompatActivity
           import java.net.URLEncoder
+          import java.text.SimpleDateFormat
+          import java.util.*
 
           class MainActivity : AppCompatActivity() {
 
@@ -252,6 +312,15 @@ jobs:
               private lateinit var urlInput: EditText
               private lateinit var progressBar: ProgressBar
               private var lastDetectedMediaUrl: String? = null
+              private var isDesktopMode: Boolean = false
+
+              // Historico apenas na memoria RAM (apagado ao limpar ou fechar o app)
+              private val sessionHistory = mutableListOf<Pair<String, String>>()
+
+              private val mobileUserAgent =
+                  "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36"
+              private val desktopUserAgent =
+                  "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
 
               private val blockedDomains = setOf(
                   "doubleclick.net", "google-analytics.com", "googletagmanager.com",
@@ -275,10 +344,15 @@ jobs:
                   webView = findViewById(R.id.webView)
                   urlInput = findViewById(R.id.urlInput)
                   progressBar = findViewById(R.id.progressBar)
-                  val btnDownload: Button = findViewById(R.id.btnDownload)
-                  val btnNuke: Button = findViewById(R.id.btnNuke)
+                  val btnHome: ImageButton = findViewById(R.id.btnHome)
+                  val btnWipe: Button = findViewById(R.id.btnWipe)
+                  val btnMenu: Button = findViewById(R.id.btnMenu)
 
                   configureHardenedWebView()
+
+                  btnHome.setOnClickListener {
+                      loadQuery("https://duckduckgo.com")
+                  }
 
                   urlInput.setOnEditorActionListener { _, actionId, _ ->
                       if (actionId == EditorInfo.IME_ACTION_GO) {
@@ -287,13 +361,13 @@ jobs:
                       } else false
                   }
 
-                  btnDownload.setOnClickListener {
-                      detectAndDownloadMedia()
+                  btnWipe.setOnClickListener {
+                      nukeAllData()
+                      Toast.makeText(this, "Sessão, cookies e histórico apagados", Toast.LENGTH_SHORT).show()
                   }
 
-                  btnNuke.setOnClickListener {
-                      nukeAllData()
-                      Toast.makeText(this, "Session and traces wiped", Toast.LENGTH_SHORT).show()
+                  btnMenu.setOnClickListener { view ->
+                      showChromeMenu(view)
                   }
 
                   onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
@@ -307,7 +381,110 @@ jobs:
                       }
                   })
 
-                  loadQuery("https://duckduckgo.com")
+                  handleIncomingIntent(intent)
+              }
+
+              override fun onNewIntent(intent: Intent) {
+                  super.onNewIntent(intent)
+                  setIntent(intent)
+                  handleIncomingIntent(intent)
+              }
+
+              private fun handleIncomingIntent(intent: Intent?) {
+                  val incomingUrl = intent?.dataString
+                  if (!incomingUrl.isNullOrBlank()) {
+                      loadQuery(incomingUrl)
+                  } else if (webView.url.isNullOrBlank()) {
+                      loadQuery("https://duckduckgo.com")
+                  }
+              }
+
+              private fun showChromeMenu(anchor: View) {
+                  val popup = PopupMenu(this, anchor)
+                  popup.menu.add(0, 1, 0, "Nova sessão anônima (Limpar)")
+                  popup.menu.add(0, 2, 1, "Avançar →")
+                  popup.menu.add(0, 3, 2, "Recarregar página")
+                  popup.menu.add(0, 4, 3, "Histórico da sessão (${sessionHistory.size})")
+                  popup.menu.add(0, 5, 4, "Baixar mídia da página")
+                  popup.menu.add(0, 6, 5, "Copiar link atual")
+                  val desktopItem = popup.menu.add(0, 7, 6, "Para computador")
+                  desktopItem.isCheckable = true
+                  desktopItem.isChecked = isDesktopMode
+                  popup.menu.add(0, 8, 7, "Sobre o Anon")
+
+                  popup.setOnMenuItemClickListener { item ->
+                      when (item.itemId) {
+                          1 -> {
+                              nukeAllData()
+                              loadQuery("https://duckduckgo.com")
+                              true
+                          }
+                          2 -> {
+                              if (webView.canGoForward()) webView.goForward()
+                              else Toast.makeText(this, "Nenhuma página para avançar", Toast.LENGTH_SHORT).show()
+                              true
+                          }
+                          3 -> {
+                              webView.reload()
+                              true
+                          }
+                          4 -> {
+                              showHistoryDialog()
+                              true
+                          }
+                          5 -> {
+                              detectAndDownloadMedia()
+                              true
+                          }
+                          6 -> {
+                              val current = webView.url ?: ""
+                              if (current.isNotEmpty()) {
+                                  val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                                  clipboard.setPrimaryClip(ClipData.newPlainText("URL", current))
+                                  Toast.makeText(this, "Link copiado", Toast.LENGTH_SHORT).show()
+                              }
+                              true
+                          }
+                          7 -> {
+                              isDesktopMode = !isDesktopMode
+                              webView.settings.userAgentString = if (isDesktopMode) desktopUserAgent else mobileUserAgent
+                              webView.settings.useWideViewPort = isDesktopMode
+                              webView.settings.loadWithOverviewMode = isDesktopMode
+                              webView.reload()
+                              true
+                          }
+                          8 -> {
+                              AlertDialog.Builder(this)
+                                  .setTitle("Anon Browser v2.0")
+                                  .setMessage("Navegador anônimo sem persistência em disco.\n\nDesenvolvido por: SeuNome (@seuuser)\nTodo o histórico, cache e cookies existem apenas na RAM e são destruídos ao fechar.")
+                                  .setPositiveButton("OK", null)
+                                  .show()
+                              true
+                          }
+                          else -> false
+                      }
+                  }
+                  popup.show()
+              }
+
+              private fun showHistoryDialog() {
+                  if (sessionHistory.isEmpty()) {
+                      Toast.makeText(this, "Histórico da sessão vazio", Toast.LENGTH_SHORT).show()
+                      return
+                  }
+                  val items = sessionHistory.map { "${it.first}\n${it.second}" }.toTypedArray()
+                  AlertDialog.Builder(this)
+                      .setTitle("Histórico Volátil (Somente RAM)")
+                      .setItems(items) { _, which ->
+                          loadQuery(sessionHistory[which].second)
+                      }
+                      .setNeutralButton("Apagar Histórico") { _, _ ->
+                          sessionHistory.clear()
+                          webView.clearHistory()
+                          Toast.makeText(this, "Histórico apagado", Toast.LENGTH_SHORT).show()
+                      }
+                      .setPositiveButton("Fechar", null)
+                      .show()
               }
 
               @SuppressLint("SetJavaScriptEnabled")
@@ -328,7 +505,10 @@ jobs:
                       mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
                       safeBrowsingEnabled = true
                       mediaPlaybackRequiresUserGesture = false
-                      userAgentString = "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Mobile Safari/537.36"
+                      setSupportZoom(true)
+                      builtInZoomControls = true
+                      displayZoomControls = false
+                      userAgentString = mobileUserAgent
                   }
 
                   webView.setDownloadListener { url, userAgent, contentDisposition, mimeType, _ ->
@@ -363,6 +543,13 @@ jobs:
 
                       override fun onPageFinished(view: WebView?, url: String?) {
                           progressBar.visibility = View.GONE
+                          if (!url.isNullOrBlank() && url != "about:blank") {
+                              val title = view?.title?.takeIf { it.isNotBlank() } ?: url
+                              val time = SimpleDateFormat("HH:mm", Locale.getDefault()).format(Date())
+                              if (sessionHistory.firstOrNull()?.second != url) {
+                                  sessionHistory.add(0, Pair("[$time] $title", url))
+                              }
+                          }
                       }
                   }
 
@@ -396,7 +583,7 @@ jobs:
                       } else {
                           Toast.makeText(
                               this,
-                              "No direct downloadable media stream found on this page",
+                              "Nenhuma mídia direta encontrada nesta página",
                               Toast.LENGTH_LONG
                           ).show()
                       }
@@ -410,7 +597,7 @@ jobs:
                   mimeType: String?
               ) {
                   if (url.startsWith("blob:")) {
-                      Toast.makeText(this, "Encrypted blob streams cannot be downloaded directly", Toast.LENGTH_LONG).show()
+                      Toast.makeText(this, "Streams blob criptografados não podem ser baixados diretamente", Toast.LENGTH_LONG).show()
                       return
                   }
                   try {
@@ -419,15 +606,15 @@ jobs:
                           setMimeType(mimeType)
                           addRequestHeader("User-Agent", userAgent)
                           setTitle(fileName)
-                          setDescription("AnonBrowser Download")
+                          setDescription("Download Anon")
                           setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
                           setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, fileName)
                       }
                       val dm = getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager
                       dm.enqueue(request)
-                      Toast.makeText(this, "Downloading: $fileName", Toast.LENGTH_SHORT).show()
+                      Toast.makeText(this, "Baixando: $fileName", Toast.LENGTH_SHORT).show()
                   } catch (e: Exception) {
-                      Toast.makeText(this, "Download failed: ${e.message}", Toast.LENGTH_SHORT).show()
+                      Toast.makeText(this, "Falha no download: ${e.message}", Toast.LENGTH_SHORT).show()
                   }
               }
 
@@ -448,6 +635,7 @@ jobs:
 
               private fun nukeAllData() {
                   lastDetectedMediaUrl = null
+                  sessionHistory.clear()
                   webView.stopLoading()
                   webView.clearHistory()
                   webView.clearCache(true)
@@ -481,12 +669,12 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add .
-          git commit -m "feat: generate complete AnonBrowser Android project" || echo "Nothing to commit"
+          git commit -m "feat: update Anon browser with Chrome menu, volatile history and default browser support" || echo "Nothing to commit"
           git push
 
       - name: Publish Compiled APK to GitHub Releases
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.${{ github.run_number }}
-          name: AnonBrowser v1.0.${{ github.run_number }}
+          tag_name: v2.0.${{ github.run_number }}
+          name: Anon Browser v2.0.${{ github.run_number }}
           files: app/build/outputs/apk/debug/app-debug.apk
