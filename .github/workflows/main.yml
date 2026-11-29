@@ -1,0 +1,37 @@
+name: Build S20 FE SD865+ Configs to Games
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Install Build Tools
+        run: sudo apt-get update && sudo apt-get install -y dos2unix shellcheck zip
+
+      - name: Normalize Line Endings & Validate Shell
+        run: |
+          find . -type f \( -name "*.sh" -o -name "*.prop" -o -name "update-binary" \) -exec dos2unix {} +
+          shellcheck -s sh customize.sh service.sh || true
+
+      - name: Package Module ZIP
+        run: |
+          mkdir -p out
+          zip -r9 "out/S20FE-SD865Plus-ConfigsToGames-Beta1-CatGroup.zip" \
+            META-INF webroot module.prop customize.sh service.sh \
+            -x "*.git*" "*.github*" "out/*"
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: S20FE-SD865Plus-ConfigsToGames-Beta1
+          path: out/*.zip
